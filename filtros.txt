@@ -1,0 +1,38 @@
+[Adblock Plus 2.0]
+! Title: Filtros ES
+! Description: Reglas para sitios en español que las listas grandes cubren mal.
+! Version: 2026.12.10.0
+! Expires: 1 day
+! Homepage: https://github.com/RamiroRioja/filtros-es
+! License: https://creativecommons.org/licenses/by-sa/4.0/
+!
+! Cada bloque lleva: sitio, fecha (AAAA-MM-DD) y qué arregla.
+! Las reglas de abajo usan dominios de ejemplo (.example) y no afectan a ningún
+! sitio real: son plantillas. Copiá el bloque, cambiá el dominio y borrá las que no uses.
+
+! ---------- Plantillas ----------
+
+! sitio-ejemplo.example | 2026-12-10 | bloquea el script de anuncios de un tercero solo en ese sitio
+||ads-ejemplo.example^$third-party,domain=sitio-ejemplo.example
+
+! sitio-ejemplo.example | 2026-12-10 | oculta el banner y el cartel "desactivá tu bloqueador"
+sitio-ejemplo.example##.banner-publicidad
+sitio-ejemplo.example###aviso-adblock
+
+! sitio-ejemplo.example | 2026-12-10 | bloquea ventanas emergentes (pop-ups / pop-unders)
+||sitio-ejemplo.example^$popup,third-party
+||popads-ejemplo.example^$popup
+
+! sitio-ejemplo.example | 2026-12-10 | el sitio detecta el bloqueador mirando si cargó un script "cebo":
+! se lo reemplaza por una versión vacía en vez de bloquearlo (solo uBlock Origin)
+||sitio-ejemplo.example/js/ads.js$script,redirect=noopjs
+
+! sitio-ejemplo.example | 2026-12-10 | scriptlets (solo uBlock Origin): neutralizan el código detector
+sitio-ejemplo.example##+js(abort-on-property-read, detectarAdblock)
+sitio-ejemplo.example##+js(set-constant, adblockActivo, false)
+sitio-ejemplo.example##+js(no-setTimeout-if, adblock)
+
+! sitio-ejemplo.example | 2026-12-10 | excepción: una regla de otra lista rompe el reproductor
+@@||cdn-video-ejemplo.example^$domain=sitio-ejemplo.example
+
+! ---------- Reglas reales (agregar debajo) ----------
